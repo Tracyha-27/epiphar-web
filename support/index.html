@@ -4,50 +4,850 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NutriLong Support | EpiPhar</title>
+
+    <title>NutriLong Support | Your Wellness Journey</title>
+
+    <meta name="description"
+          content="Official NutriLong support centre. Get application assistance, subscription support, privacy information and contact our support team.">
+
+    <meta name="theme-color" content="#103e36">
+
+    <meta property="og:title" content="NutriLong — Official Support">
+    <meta property="og:description"
+          content="Here for every step of your wellness journey.">
+    <meta property="og:type" content="website">
+
     <style>
+        :root {
+            --primary: #087f70;
+            --dark: #103e36;
+            --light: #e7f5ee;
+            --background: #f5f9f7;
+            --text: #18352f;
+            --muted: #60756e;
+            --border: #dce8e2;
+            --white: #ffffff;
+            --radius: 22px;
+            --shadow: 0 12px 40px rgba(16, 62, 54, .06);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
         body {
-            font-family: Arial, sans-serif;
-            background: #f4f7fa;
-            color: #243447;
-            line-height: 1.8;
-            padding: 25px;
+            font-family: -apple-system, BlinkMacSystemFont,
+                         "Segoe UI", Arial, sans-serif;
+            background: var(--background);
+            color: var(--text);
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
         }
-        main {
-            max-width: 800px;
-            margin: 40px auto;
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        a:focus-visible,
+        summary:focus-visible {
+            outline: 3px solid #24a88d;
+            outline-offset: 5px;
+        }
+
+        .container {
+            max-width: 1160px;
+            width: 90%;
+            margin: auto;
+        }
+
+        header {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            min-height: 82px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -1px;
+            color: var(--dark);
+        }
+
+        .brand-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 15px;
+            background: var(--primary);
+            display: grid;
+            place-items: center;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 26px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .nav-links a {
+            color: var(--muted);
+        }
+
+        .hero {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(
+                125deg, #103e36, #075b4f, #087f70
+            );
+            color: white;
+            padding: 110px 0;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            width: 460px;
+            height: 460px;
+            right: -150px;
+            top: -140px;
+            border: 65px solid rgba(255,255,255,.05);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 790px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            color: #b5ead6;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            font-size: clamp(36px, 6vw, 66px);
+            line-height: 1.12;
+            letter-spacing: -2px;
+            margin-bottom: 24px;
+        }
+
+        .hero p {
+            max-width: 650px;
+            font-size: 18px;
+            color: #d4ebe3;
+            margin-bottom: 34px;
+        }
+
+        .button {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            background: var(--white);
+            color: var(--dark);
+            border-radius: 12px;
+            padding: 14px 25px;
+            font-weight: 700;
+            transition: transform .2s, box-shadow .2s;
+        }
+
+        .button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0,0,0,.12);
+        }
+
+        .button-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        section {
+            padding: 75px 0;
+            scroll-margin-top: 30px;
+        }
+
+        .section-label {
+            color: var(--primary);
+            font-size: 12px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        h2 {
+            font-size: clamp(27px, 4vw, 38px);
+            line-height: 1.25;
+            letter-spacing: -1px;
+            margin-bottom: 16px;
+        }
+
+        .section-description {
+            color: var(--muted);
+            max-width: 720px;
+            margin-bottom: 36px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .card {
             background: white;
-            padding: 35px;
-            border-radius: 16px;
-            box-shadow: 0 4px 20px #00000010;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: transform .2s, border-color .2s;
         }
-        h1, h2, a { color: #087f8c; }
+
+        .card:hover {
+            transform: translateY(-4px);
+            border-color: var(--primary);
+        }
+
+        .card-icon {
+            width: 54px;
+            height: 54px;
+            border-radius: 16px;
+            background: var(--light);
+            color: var(--primary);
+            display: grid;
+            place-items: center;
+            margin-bottom: 20px;
+        }
+
+        .card h3 {
+            font-size: 19px;
+            color: var(--dark);
+            margin-bottom: 10px;
+        }
+
+        .card p {
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 18px;
+        }
+
+        .card-link {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .faq-section {
+            background: white;
+        }
+
+        .faq-list {
+            max-width: 900px;
+            margin-top: 30px;
+        }
+
+        details {
+            background: var(--background);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            margin-bottom: 12px;
+            padding: 20px 24px;
+        }
+
+        summary {
+            font-size: 16px;
+            font-weight: 650;
+            cursor: pointer;
+            list-style: none;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        summary::-webkit-details-marker {
+            display: none;
+        }
+
+        summary::after {
+            content: "+";
+            font-size: 24px;
+            color: var(--primary);
+        }
+
+        details[open] summary::after {
+            content: "−";
+        }
+
+        details p {
+            color: var(--muted);
+            font-size: 15px;
+            margin-top: 15px;
+        }
+
+        .contact-panel {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr;
+            gap: 40px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 28px;
+            padding: 45px;
+            box-shadow: var(--shadow);
+        }
+
+        .contact-panel p {
+            color: var(--muted);
+            margin-bottom: 22px;
+        }
+
+        .email-address {
+            display: block;
+            font-size: 16px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+            margin-bottom: 20px;
+        }
+
+        .contact-guide {
+            background: var(--light);
+            border-radius: 18px;
+            padding: 28px;
+        }
+
+        .contact-guide h3 {
+            margin-bottom: 15px;
+        }
+
+        .contact-guide ul {
+            padding-left: 20px;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .notice {
+            margin-top: 30px;
+            padding: 24px;
+            background: var(--light);
+            border-radius: 16px;
+            border-left: 4px solid var(--primary);
+            font-size: 14px;
+            color: var(--dark);
+        }
+
+        footer {
+            background: #103e36;
+            color: #c5ddd4;
+            padding: 55px 0 25px;
+        }
+
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            gap: 35px;
+            flex-wrap: wrap;
+        }
+
+        .footer-brand {
+            font-size: 26px;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 12px;
+        }
+
+        .footer-content p {
+            max-width: 380px;
+            font-size: 14px;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        footer a {
+            color: #c5ddd4;
+            font-size: 14px;
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,.12);
+            margin-top: 35px;
+            padding-top: 22px;
+            font-size: 12px;
+        }
+
+        @media (max-width: 900px) {
+            .grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-panel {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nav-links {
+                gap: 12px;
+                font-size: 12px;
+            }
+
+            .brand {
+                font-size: 21px;
+            }
+
+            .brand-icon {
+                width: 36px;
+                height: 36px;
+            }
+
+            .hero {
+                padding: 75px 0;
+            }
+
+            section {
+                padding: 50px 0;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-panel {
+                padding: 24px;
+            }
+
+            .card {
+                padding: 24px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            html {
+                scroll-behavior: auto;
+            }
+
+            * {
+                transition: none !important;
+            }
+        }
     </style>
 </head>
+
 <body>
-    <main>
-        <h1>NutriLong Support</h1>
-        <p>Welcome to the official NutriLong support centre.</p>
 
-        <h2>Contact Support</h2>
-        <p>For questions, technical assistance or feedback,
-        please contact us at:</p>
-        <a href="mailto:YOUR_EMAIL">lebamgidey21@gmail.com</a>
+<header>
+    <nav class="container" aria-label="Main navigation">
+        <a href="#" class="brand">
+            <span class="brand-icon">
+                <svg width="26" height="26"
+                     viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round"
+                     aria-hidden="true">
+                    <path d="M20 4C10 3 4 8 5 15c1 5 9 5 12 0 3-4 3-11 3-11Z"/>
+                    <path d="M4 21c3-6 7-10 12-13"/>
+                </svg>
+            </span>
+            NutriLong
+        </a>
 
-        <h2>Technical Assistance</h2>
-        <p>Contact us for assistance with application features,
-        account access or technical issues.</p>
+        <div class="nav-links">
+            <a href="#help">Support</a>
+            <a href="#faq">FAQ</a>
+            <a href="#contact">Contact</a>
+        </div>
+    </nav>
+</header>
 
-        <h2>Subscriptions</h2>
-        <p>Apple App Store subscriptions can be managed
-        through your Apple Account settings.</p>
+<main>
 
-        <h2>Privacy and Data</h2>
-        <p>For privacy questions or applicable data deletion
-        requests, please contact our support email.</p>
+    <section class="hero">
+        <div class="container hero-content">
+            <span class="eyebrow">
+                Official NutriLong Support Centre
+            </span>
 
-        <hr>
-        <p>© 2026 EpiPhar. All rights reserved.</p>
-    </main>
+            <h1>Here for every step of your wellness journey.</h1>
+
+            <p>
+                Your experience matters. Find helpful information,
+                receive application assistance and connect with
+                NutriLong support whenever you need guidance.
+            </p>
+
+            <a class="button"
+               href="mailto:lebamgidey21@gmail.com?subject=NutriLong%20Support">
+                Contact Support →
+            </a>
+        </div>
+    </section>
+
+    <section id="help">
+        <div class="container">
+
+            <div class="section-label">Support services</div>
+
+            <h2>How can we help you?</h2>
+
+            <p class="section-description">
+                Explore our support resources for a smoother,
+                more informed NutriLong experience.
+            </p>
+
+            <div class="grid">
+
+                <article class="card">
+                    <div class="card-icon">
+                        <svg width="26" height="26"
+                             viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.7"
+                             aria-hidden="true">
+                            <rect x="6" y="2" width="12" height="20" rx="3"/>
+                            <path d="M10 18h4"/>
+                        </svg>
+                    </div>
+                    <h3>App Assistance</h3>
+                    <p>
+                        Get help with application features,
+                        navigation and technical difficulties.
+                    </p>
+                    <a class="card-link" href="#contact">
+                        Get assistance →
+                    </a>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">
+                        <svg width="26" height="26"
+                             viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.7"
+                             aria-hidden="true">
+                            <rect x="2" y="5" width="20" height="14" rx="3"/>
+                            <path d="M2 10h20M6 15h4"/>
+                        </svg>
+                    </div>
+                    <h3>Subscriptions</h3>
+                    <p>
+                        Find information about managing
+                        eligible App Store purchases and subscriptions.
+                    </p>
+                    <a class="card-link"
+                       href="https://apps.apple.com/account/subscriptions">
+                        Manage subscriptions →
+                    </a>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">
+                        <svg width="26" height="26"
+                             viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.7"
+                             aria-hidden="true">
+                            <path d="M12 2 3 6v6c0 5 9 10 9 10s9-5 9-10V6l-9-4Z"/>
+                            <path d="m8 12 3 3 5-6"/>
+                        </svg>
+                    </div>
+                    <h3>Privacy &amp; Data</h3>
+                    <p>
+                        Contact us regarding privacy,
+                        personal information and applicable data requests.
+                    </p>
+                    <a class="card-link" href="#privacy">
+                        Privacy assistance →
+                    </a>
+                </article>
+
+                <article class="card">
+                    <div class="card-icon">
+                        <svg width="26" height="26"
+                             viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.7"
+                             aria-hidden="true">
+                            <path d="M21 11a9 9 0 0 1-9 9H3l2-5a9 9 0 1 1 16-4Z"/>
+                            <path d="M8 11h8M8 14h5"/>
+                        </svg>
+                    </div>
+                    <h3>Feedback</h3>
+                    <p>
+                        Share suggestions and help shape
+                        the future NutriLong experience.
+                    </p>
+                    <a class="card-link"
+                       href="mailto:lebamgidey21@gmail.com?subject=NutriLong%20Feedback">
+                        Share feedback →
+                    </a>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section" id="faq">
+        <div class="container">
+
+            <div class="section-label">Knowledge centre</div>
+
+            <h2>Frequently asked questions</h2>
+
+            <p class="section-description">
+                Find answers to common questions about
+                application support and account assistance.
+            </p>
+
+            <div class="faq-list">
+
+                <details>
+                    <summary>
+                        How do I contact NutriLong support?
+                    </summary>
+                    <p>
+                        Email lebamgidey21@gmail.com with a description
+                        of your question or issue. Include relevant
+                        device and application version information
+                        where possible.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>
+                        What should I do if the application is not working?
+                    </summary>
+                    <p>
+                        Check your internet connection, restart the
+                        application and ensure that you are using the
+                        latest available version. If the problem continues,
+                        contact support with details of the issue.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>
+                        How can I manage or cancel my subscription?
+                    </summary>
+                    <p>
+                        If you purchased a subscription through Apple,
+                        open Settings on your Apple device, select your
+                        Apple Account and choose Subscriptions.
+                        You can manage or cancel eligible subscriptions
+                        from that screen.
+                        <a href="https://support.apple.com/billing">
+                            Visit Apple billing support.
+                        </a>
+                    </p>
+                </details>
+
+                <details>
+                    <summary>
+                        How do I request a refund?
+                    </summary>
+                    <p>
+                        For eligible purchases made through the
+                        Apple App Store, refund requests can be
+                        submitted through
+                        <a href="https://reportaproblem.apple.com/">
+                            Apple's Report a Problem service.
+                        </a>
+                        Refund eligibility is determined by Apple.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>
+                        How can I request deletion of my personal data?
+                    </summary>
+                    <p>
+                        Contact NutriLong support with the subject
+                        "Data Deletion Request". We will provide
+                        guidance based on applicable data practices
+                        and legal requirements. Identity verification
+                        may be required to protect your information.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>
+                        Can I suggest new features?
+                    </summary>
+                    <p>
+                        Yes. We welcome constructive feedback and
+                        suggestions. Contact us by email and describe
+                        the improvements you would like to see.
+                    </p>
+                </details>
+
+                <details>
+                    <summary>
+                        Does NutriLong replace professional healthcare?
+                    </summary>
+                    <p>
+                        No. NutriLong is not a substitute for
+                        professional medical advice, diagnosis
+                        or treatment. Consult a qualified healthcare
+                        professional regarding medical concerns
+                        or decisions about your health.
+                    </p>
+                </details>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+
+            <div class="section-label">Get in touch</div>
+
+            <h2>We are here to help.</h2>
+
+            <div class="contact-panel">
+
+                <div>
+                    <h3>NutriLong Customer Support</h3>
+
+                    <p>
+                        For application assistance, technical issues,
+                        purchase questions or general enquiries,
+                        contact us directly.
+                    </p>
+
+                    <a class="email-address"
+                       href="mailto:lebamgidey21@gmail.com">
+                        lebamgidey21@gmail.com
+                    </a>
+
+                    <a class="button button-primary"
+                       href="mailto:lebamgidey21@gmail.com?subject=NutriLong%20Support">
+                        Send an email →
+                    </a>
+                </div>
+
+                <div class="contact-guide">
+                    <h3>Help us assist you</h3>
+                    <ul>
+                        <li>Your device model</li>
+                        <li>Operating system version</li>
+                        <li>NutriLong application version</li>
+                        <li>A clear description of the issue</li>
+                        <li>Relevant error messages, if available</li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="notice">
+                <strong>Protect your personal information.</strong>
+                Please do not include passwords, payment card
+                information, sensitive medical records or other
+                confidential information in support emails.
+            </div>
+
+        </div>
+    </section>
+
+    <section id="privacy" class="faq-section">
+        <div class="container">
+
+            <div class="section-label">Privacy assistance</div>
+
+            <h2>Your information matters.</h2>
+
+            <p class="section-description">
+                For questions about personal information,
+                privacy rights, data access, correction or
+                applicable deletion requests, contact us directly.
+                We will provide guidance relevant to your request
+                and applicable requirements.
+            </p>
+
+            <a class="button button-primary"
+               href="mailto:lebamgidey21@gmail.com?subject=NutriLong%20Privacy%20Request">
+                Contact Privacy Support →
+            </a>
+
+            <div class="notice">
+                <strong>Important health information:</strong>
+                This support centre is not a medical consultation
+                or emergency response service. If you are experiencing
+                a medical emergency, contact your local emergency services.
+            </div>
+
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="container">
+
+        <div class="footer-content">
+
+            <div>
+                <div class="footer-brand">NutriLong</div>
+                <p>
+                    Supporting a more informed approach
+                    to health and everyday wellness.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <a href="#help">Support Centre</a>
+                <a href="#faq">Frequently Asked Questions</a>
+                <a href="#contact">Contact Support</a>
+                <a href="#privacy">Privacy Assistance</a>
+            </div>
+
+            <div class="footer-links">
+                <a href="https://support.apple.com/billing">
+                    Apple Billing Support
+                </a>
+                <a href="https://apps.apple.com/account/subscriptions">
+                    Manage Subscriptions
+                </a>
+                <a href="https://reportaproblem.apple.com/">
+                    Report a Purchase Problem
+                </a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            © 2026 EpiPhar. NutriLong. All rights reserved.
+        </div>
+
+    </div>
+</footer>
+
 </body>
 </html>
